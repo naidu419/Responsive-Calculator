@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Better Calculator</title>
+<style>
+  h1 {
+    text-align: center;
+    color:rgb(7, 228, 184);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px black;
+  }
+  body {
+    background: azure;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+  }
+
+  .calculator {
+    background:rgb(219, 190, 109);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px black;
+    width: 280px;
+  }
+
+  .calculator input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 22px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid gainsboro;
+    text-align: right;
+    box-sizing: border-box;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .buttons button {
+    padding: 15px 0;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .buttons button:hover {
+    opacity: 0.8;
+  }
+
+  .buttons .operator {
+    background-color: rgb(7, 201, 201);
+    color: white;
+  }
+
+  .buttons .clear {
+    background-color: rgb(145, 74, 74);
+    color: white;
+  }
+
+  .buttons button.number {
+    background-color:rgb(66, 107, 64);
+    color: white;
+  }
+</style>
+</head>
+<body>
+  <h1>CALCULATOR</h1>
+  <div class="calculator">
+    <input type="text" id="result" disabled placeholder="0">
+    <div class="buttons">
+      <button onclick="clearResult()" class="clear">C</button>
+      <button onclick="appendValue('/')" class="operator">/</button>
+      <button onclick="appendValue('*')" class="operator">*</button>
+      <button onclick="appendValue('-')" class="operator">-</button>
+
+      <button onclick="appendValue('7')" class="number">7</button>
+      <button onclick="appendValue('8')" class="number">8</button>
+      <button onclick="appendValue('9')" class="number">9</button>
+      <button onclick="appendValue('+')" class="operator">+</button>
+
+      <button onclick="appendValue('4')" class="number">4</button>
+      <button onclick="appendValue('5')" class="number">5</button>
+      <button onclick="appendValue('6')" class="number">6</button>
+      <button onclick="calculate()" class="operator">=</button>
+
+      <button onclick="appendValue('1')" class="number">1</button>
+      <button onclick="appendValue('2')" class="number">2</button>
+      <button onclick="appendValue('3')" class="number">3</button>
+      <button onclick="appendValue('0')" class="number" style="grid-column: span 2;">0</button>
+      <button onclick="appendValue('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    let expression = "";
+
+    function appendValue(value){
+      expression += value;
+      document.getElementById("result").value = expression;
+    }
+
+    function clearResult() {
+      expression = "";
+      document.getElementById("result").value = "";
+    }
+
+    function calculate() {
+      try {
+        document.getElementById("result").value = eval(expression);
+        expression = document.getElementById("result").value;
+      } catch {
+        document.getElementById("result").value = "Error";
+        expression = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
